@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Peminjaman Ruang Kampus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="material-icons-round">meeting_room</span> Peminjaman Ruang Kampus
+  </header>
+
+  <div class="auth-page">
+    <form class="auth-card" id="loginForm">
+      <h1>Login</h1>
+      <p class="sub">Masuk untuk meminjam ruangan kampus.</p>
+      <div id="pesan" class="alert hidden"></div>
+
+      <div class="field">
+        <label for="identitas">NIM / NIP / Email</label>
+        <input class="input" type="text" id="identitas" placeholder="Masukkan NIM, NIP, atau email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" placeholder="Masukkan password" required>
+      </div>
+
+      <label class="check"><input type="checkbox" id="ingat"> Ingat saya</label>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        <span class="material-icons-round">login</span> Login
+      </button>
+
+      <p class="switch">Belum punya akun? <a href="register.html">Daftar</a></p>
+    </form>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

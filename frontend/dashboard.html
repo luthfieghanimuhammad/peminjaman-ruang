@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Peminjaman Ruang Kampus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Peminjaman<br><span>Ruang Kampus</span></div>
+      <a href="dashboard.html" class="nav-item active"><span class="material-icons-round">dashboard</span> Dashboard</a>
+      <a href="#" class="nav-item"><span class="material-icons-round">meeting_room</span> Daftar Ruangan</a>
+      <a href="#" class="nav-item"><span class="material-icons-round">event_note</span> Peminjaman Saya</a>
+      <a href="#" class="nav-item"><span class="material-icons-round">history</span> Riwayat</a>
+
+      <div id="menuAdmin">
+        <div class="nav-label">Khusus Admin</div>
+        <a href="#" class="nav-item"><span class="material-icons-round">domain</span> Kelola Ruangan</a>
+        <a href="#" class="nav-item"><span class="material-icons-round">group</span> Kelola Pengguna</a>
+        <a href="#" class="nav-item"><span class="material-icons-round">fact_check</span> Persetujuan</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="navbar">
+        <h1>Dashboard</h1>
+        <div class="user-chip">
+          <div class="avatar" id="avatar">-</div>
+          <div><span id="namaUser">Halo</span><small id="peranUser">-</small></div>
+          <a href="#" class="logout-link" id="btnLogout"><span class="material-icons-round">logout</span> Logout</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="pesan" class="alert hidden"></div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="icon"><span class="material-icons-round">meeting_room</span></div>
+            <div><div class="num" id="statTotal">-</div><div class="label">Total Ruangan</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon"><span class="material-icons-round">today</span></div>
+            <div><div class="num" id="statHariIni">-</div><div class="label">Peminjaman Hari Ini</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="icon"><span class="material-icons-round">hourglass_top</span></div>
+            <div><div class="num" id="statMenunggu">-</div><div class="label">Menunggu Persetujuan</div></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Peminjaman Mendatang</h3>
+          <button class="btn btn-primary" onclick="bukaModal()"><span class="material-icons-round">add</span> Ajukan Peminjaman</button>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Ruangan</th><th>Tanggal</th><th>Jam</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tabelPeminjaman">
+              <tr><td colspan="6" class="kosong">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-head">
+          <h3>Ruangan Tersedia Sekarang</h3>
+        </div>
+        <div class="rooms" id="daftarRuangan"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Ajukan Peminjaman -->
+  <div class="modal" id="modal">
+    <form class="modal-box" id="formPinjam">
+      <h3>Ajukan Peminjaman</h3>
+      <div id="pesanModal" class="alert hidden"></div>
+
+      <div class="field">
+        <label for="pilihRuangan">Ruangan</label>
+        <select class="input" id="pilihRuangan" required></select>
+      </div>
+      <div class="field">
+        <label for="tanggal">Tanggal</label>
+        <input class="input" type="date" id="tanggal" required>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="jamMulai">Jam mulai</label>
+          <input class="input" type="time" id="jamMulai" required>
+        </div>
+        <div class="field">
+          <label for="jamSelesai">Jam selesai</label>
+          <input class="input" type="time" id="jamSelesai" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="keperluan">Keperluan</label>
+        <input class="input" type="text" id="keperluan" placeholder="Contoh: Rapat himpunan">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+        <button type="submit" class="btn btn-primary">Kirim</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
